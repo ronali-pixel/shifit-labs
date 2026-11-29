@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIFIT LABS // Next-Gen Software Engineering &amp; Cyber Innovation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="cyber-theme">
+  <!-- Scanlines & Matrix Grid Overlay -->
+  <div class="cyber-scanlines"></div>
+  <div class="cyber-grid-bg"></div>
+
+  <!-- Fullscreen Cinematic Video Background -->
+  <div class="video-container">
+    <video
+      id="heroVideo"
+      class="hero-video"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="auto"
+    >
+      <source src="hero.mp4" type="video/mp4" />
+    </video>
+    <div class="video-overlay overlay-vignette"></div>
+    <div class="video-overlay overlay-left-contrast"></div>
+  </div>
+
+  <!-- Ambient Cursor Glow Follower -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Top Real-Time Telemetry Bar -->
+  <aside class="telemetry-bar">
+    <div class="telemetry-inner">
+      <div class="telemetry-item live-pulse">
+        <span class="pulse-indicator"></span>
+        <span class="mono-hud">SYS_KERNEL: ONLINE // v9.4.2</span>
+      </div>
+      <div class="telemetry-item">
+        <span class="mono-hud">LATENCY: <span id="telemetryPing">12</span>ms</span>
+      </div>
+      <div class="telemetry-item hide-mobile">
+        <span class="mono-hud">NODE_CLUSTER: 64/64 ACTIVE</span>
+      </div>
+      <div class="telemetry-item hide-mobile">
+        <span class="mono-hud">LOC: 37.7749&deg; N, 122.4194&deg; W [SF_LABS]</span>
+      </div>
+      <div class="telemetry-item">
+        <button class="sound-toggle-badge" id="audioToggleBtn" title="Synthesizer Sound FX">
+          <span class="sound-icon">&#9834;</span>
+          <span id="soundStatusText">SFX: OFF</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <!-- Brand Logo -->
+      <a href="#home" class="brand-logo">
+        <div class="logo-box">
+          <img src="logo_icon.png" alt="Shifit Logo" class="brand-logo-img" />
+          <div class="logo-corner top-l"></div>
+          <div class="logo-corner bottom-r"></div>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name-row">
+            <span class="brand-name">SHIFIT</span>
+            <span class="brand-version">R&amp;D</span>
+          </div>
+          <span class="brand-sub">LABORATORIES</span>
+        </div>
+      </a>
+
+      <!-- Center Navigation Links -->
+      <nav class="nav-links">
+        <a href="#home" class="nav-link active">
+          <span class="nav-code">01//</span>
+          <span>Home</span>
+        </a>
+        <a href="#lab-modules" class="nav-link">
+          <span class="nav-code">02//</span>
+          <span>Lab Modules</span>
+        </a>
+        <a href="#deployments" class="nav-link">
+          <span class="nav-code">03//</span>
+          <span>Deployments</span>
+        </a>
+        <a href="#architecture" class="nav-link">
+          <span class="nav-code">04//</span>
+          <span>Architecture</span>
+        </a>
+        <a href="#spec-generator" class="nav-link">
+          <span class="nav-code">05//</span>
+          <span>Spec Generator</span>
+        </a>
+      </nav>
+
+      <!-- Right Action Controls -->
+      <div class="nav-actions">
+        <a href="#spec-generator" class="btn btn-hud-action">
+          <span class="btn-bracket">[</span>
+          <span class="btn-text">INITIALIZE PROJECT</span>
+          <span class="btn-bracket">]</span>
+        </a>
+
+        <!-- Mobile Drawer Toggle -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Navigation -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home" class="mobile-link active">01// Home</a>
+      <a href="#lab-modules" class="mobile-link">02// Lab Modules</a>
+      <a href="#deployments" class="mobile-link">03// Deployments</a>
+      <a href="#architecture" class="mobile-link">04// Architecture</a>
+      <a href="#spec-generator" class="mobile-link">05// Spec Generator</a>
+      <div class="mobile-btn-group">
+        <a href="#spec-generator" class="btn btn-nav-cta">Initialize Project &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       SECTION 1: HERO VIEW (CINEMATIC LAB CORE)
+       ======================================================== -->
+  <section id="home" class="hero-section">
+    <div class="hero-wrapper">
+      <!-- Left Content Column -->
+      <div class="hero-left">
+        <!-- Sci-Fi Tag Badge -->
+        <div class="hud-pill-tag">
+          <span class="hud-marker">[+]</span>
+          <span class="tag-title">DEEP COMPUTATION &bull; AUTONOMOUS AI &bull; ADVANCED UI/UX</span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="hero-title">
+          Build Digital<br />
+          <span class="gradient-text glitch-text" data-text="Experiences">Experiences</span> That<br />
+          Move You Forward
+        </h1>
+
+        <!-- Subtitle Paragraph -->
+        <p class="hero-subtitle">
+          We engineer high-throughput software architectures, military-grade distributed systems, and cybernetic user interfaces for the world's most ambitious tech enterprises.
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="hero-actions">
+          <a href="#spec-generator" class="btn btn-cyber-primary">
+            <span>Launch Project Brief</span>
+            <svg class="arrow-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+            <div class="btn-beam"></div>
+          </a>
+
+          <button class="btn btn-cyber-ghost" id="watchShowreelBtn">
+            <span class="play-icon-box">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+              </svg>
+            </span>
+            <span>View 2026 Showreel</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right 3D High-Res Device Mockup Column -->
+      <div class="hero-right">
+        <div class="mockup-tilt-wrapper" id="mockupTilt">
+          <div class="hud-decor-bracket top-l"></div>
+          <div class="hud-decor-bracket bottom-r"></div>
+          <div class="hud-watermark">SHIFIT // OS_CORE</div>
+          <img
+            src="dashboard_mockup.png"
+            alt="SHIFIT LABS Interactive Dashboard"
+            class="mockup-img"
+          />
+          <div class="mockup-glow-ambient"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar: Statistics & Partner Brands -->
+    <div class="bottom-bar">
+      <div class="bottom-inner">
+        <!-- Left Stats Section -->
+        <div class="stats-container">
+          <div class="stat-card">
+            <span class="stat-hud-tag">// VERIFIED_SHIPMENTS</span>
+            <div class="stat-val-row">
+              <span class="stat-number">100+</span>
+              <span class="stat-desc">Production Deployments</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-hud-tag">// CLIENT_SATISFACTION</span>
+            <div class="stat-val-row">
+              <span class="stat-number">99.8%</span>
+              <span class="stat-desc">SLA Retention Rate</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-hud-tag">// VELOCITY</span>
+            <div class="stat-val-row">
+              <span class="stat-number">5x</span>
+              <span class="stat-desc">Faster Delivery Sprints</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Subtle Divider -->
+        <div class="bottom-divider"></div>
+
+        <!-- Right Trusted Brands -->
+        <div class="brands-container">
+          <span class="brands-caption">[TRUSTED BY FORWARD-THINKING ENTERPRISES]</span>
+          <div class="brands-display">
+            <img src="trusted_brands.png" alt="Stripe, Slack, Notion, Vercel, Figma" class="brands-img" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SECTION 2: INTERACTIVE LAB WORKSTATION CONSOLE
+       (Unconventional Dual-Pane Module Sandbox)
+       ======================================================== -->
+  <section id="lab-modules" class="content-section lab-section">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="hud-section-badge">
+          <span class="badge-num">02</span>
+          <span>R&amp;D LAB MODULES</span>
+        </div>
+        <h2 class="section-title">
+          Explore Our <span class="gradient-text">Engineering Modules</span>
+        </h2>
+        <p class="section-subtitle">
+          Select an active laboratory module below to test its live technical simulation, benchmarks, and architectural topology.
+        </p>
+      </div>
+
+      <!-- Interactive Dual-Pane Workstation -->
+      <div class="lab-workstation glass-cyber-shell">
+        <!-- Terminal Top Bar -->
+        <div class="workstation-topbar">
+          <div class="window-controls">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="terminal-title">SHIFIT_ENGINEERING_CONSOLE // ACTIVE_SIMULATOR</div>
+          <div class="terminal-mode">MODE: LIVE_INSPECTION</div>
+        </div>
+
+        <div class="workstation-split">
+          <!-- Left Module Selector List -->
+          <div class="module-selector-pane">
+            <!-- Module 1 -->
+            <button class="lab-mod-btn active" data-mod="neural">
+              <div class="mod-header">
+                <span class="mod-idx">MOD_01</span>
+                <span class="mod-status status-active">ACTIVE</span>
+              </div>
+              <h4 class="mod-name">Neural &amp; Agentic AI Orchestration</h4>
+              <p class="mod-desc">Multi-agent LLM reasoning workflows, RAG knowledge vector graphs, and automated code review pipelines.</p>
+              <div class="mod-specs">
+                <span>&bull; PyTorch</span>
+                <span>&bull; LangChain</span>
+                <span>&bull; Vector DB</span>
+              </div>
+            </button>
+
+            <!-- Module 2 -->
+            <button class="lab-mod-btn" data-mod="hypermesh">
+              <div class="mod-header">
+                <span class="mod-idx">MOD_02</span>
+                <span class="mod-status status-active">ACTIVE</span>
+              </div>
+              <h4 class="mod-name">Distributed Cloud Hyper-Mesh</h4>
+              <p class="mod-desc">High-throughput Go/Rust microservices handling millions of concurrent events with zero-downtime failover.</p>
+              <div class="mod-specs">
+                <span>&bull; Go</span>
+                <span>&bull; Rust</span>
+                <span>&bull; Kubernetes</span>
+                <span>&bull; Kafka</span>
+              </div>
+            </button>
+
+            <!-- Module 3 -->
+            <button class="lab-mod-btn" data-mod="cyberhud">
+              <div class="mod-header">
+                <span class="mod-idx">MOD_03</span>
+                <span class="mod-status status-active">ACTIVE</span>
+              </div>
+              <h4 class="mod-name">Cybernetic UI/UX &amp; Design Systems</h4>
+              <p class="mod-desc">Sub-second interactive Figma design systems, motion choreographies, WebGL 3D renders, and token architectures.</p>
+              <div class="mod-specs">
+                <span>&bull; Figma</span>
+                <span>&bull; WebGL</span>
+                <span>&bull; Next.js</span>
+                <span>&bull; Three.js</span>
+              </div>
+            </button>
+
+            <!-- Module 4 -->
+            <button class="lab-mod-btn" data-mod="zerotrust">
+              <div class="mod-header">
+                <span class="mod-idx">MOD_04</span>
+                <span class="mod-status status-active">ACTIVE</span>
+              </div>
+              <h4 class="mod-name">Zero-Trust Security &amp; Telemetry</h4>
+              <p class="mod-desc">Cryptographic authentication protocols, real-time intrusion anomaly monitors, and SOC2 audit-ready infrastructure.</p>
+              <div class="mod-specs">
+                <span>&bull; OpenID</span>
+                <span>&bull; eBPF</span>
+                <span>&bull; Prometheus</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Right Live Simulation Screen -->
+          <div class="module-simulation-pane">
+            <!-- Screen 1: Neural (Active by default) -->
+            <div class="sim-screen active" id="sim-neural">
+              <div class="sim-screen-header">
+                <span class="sim-pill">SIMULATION // AGENT_ORCHESTRATION</span>
+                <span class="sim-speed">ITERATION: 1,024 SAMPLES</span>
+              </div>
+
+              <!-- Terminal Code Streaming Area -->
+              <div class="code-terminal-box">
+                <div class="code-line"><span class="c-comment">// [SHIFIT_AI_AGENT] Spawning autonomous execution pipeline...</span></div>
+                <div class="code-line"><span class="c-keyword">import</span> { AgentMesh, VectorStore } <span class="c-keyword">from</span> <span class="c-str">'@shifit/neural-core'</span>;</div>
+                <div class="code-line"><span class="c-keyword">const</span> mesh = <span class="c-keyword">new</span> AgentMesh({ latencyTolerance: <span class="c-num">8</span>, autoHeal: <span class="c-bool">true</span> });</div>
+                <div class="code-line"><span class="c-comment">// Evaluating semantic embedding query vector...</span></div>
+                <div class="code-line"><span class="c-fn">await</span> mesh.orchestrate({ consensusThreshold: <span class="c-num">0.994</span> });</div>
+                <div class="code-line c-success">&check; [SUCCESS] Multi-agent consensus reached in 1.4ms (99.82% Confidence)</div>
+              </div>
+
+              <!-- Live Metrics Radar -->
+              <div class="sim-metrics-grid">
+                <div class="sim-meter">
+                  <span class="meter-label">TOKEN THROUGHPUT</span>
+                  <span class="meter-val" id="meterTokens">4,280 tok/s</span>
+                  <div class="meter-bar"><div class="meter-fill" style="width: 88%;"></div></div>
+                </div>
+                <div class="sim-meter">
+                  <span class="meter-label">CONTEXT COMPRESSION</span>
+                  <span class="meter-val">128,000 TOKENS</span>
+                  <div class="meter-bar"><div class="meter-fill cyan" style="width: 95%;"></div></div>
+                </div>
+                <div class="sim-meter">
+                  <span class="meter-label">ACCURACY SCORE</span>
+                  <span class="meter-val">99.78%</span>
+                  <div class="meter-bar"><div class="meter-fill purple" style="width: 99%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Screen 2: Hypermesh -->
+            <div class="sim-screen" id="sim-hypermesh">
+              <div class="sim-screen-header">
+                <span class="sim-pill">BENCHMARK // DISTRIBUTED_K8S_MESH</span>
+                <span class="sim-speed">CONCURRENCY: 250,000 CLIENTS</span>
+              </div>
+              <div class="code-terminal-box">
+                <div class="code-line c-comment">// [CLUSTER_TELEMETRY] Load-balancing across 12 availability zones...</div>
+                <div class="code-line"><span class="c-keyword">func</span> <span class="c-fn">StreamTelemetry</span>(ctx context.Context, cluster *ClusterMesh) {</div>
+                <div class="code-line">&nbsp;&nbsp;router := cluster.SpawnVirtualRoutingChannel()</div>
+                <div class="code-line">&nbsp;&nbsp;router.PipeToKafka(PartitionKey, FastDelivery)</div>
+                <div class="code-line">}</div>
+                <div class="code-line c-success">&check; [STRESS_TEST] 1,480,000 req/sec sustained with zero packet drop</div>
+              </div>
+              <div class="sim-metrics-grid">
+                <div class="sim-meter">
+                  <span class="meter-label">P99 LATENCY</span>
+                  <span class="meter-val">0.82 ms</span>
+                  <div class="meter-bar"><div class="meter-fill" style="width: 96%;"></div></div>
+                </div>
+                <div class="sim-meter">
+                  <span class="meter-label">GLOBAL REPLICATION</span>
+                  <span class="meter-val">&lt; 14 ms</span>
+                  <div class="meter-bar"><div class="meter-fill cyan" style="width: 92%;"></div></div>
+                </div>
+                <div class="sim-meter">
+                  <span class="meter-label">ZERO-DOWNTIME ROLLOUT</span>
+                  <span class="meter-val">100.00%</span>
+                  <div class="meter-bar"><div class="meter-fill purple" style="width: 100%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Screen 3: CyberHUD -->
+            <div class="sim-screen" id="sim-cyberhud">
+              <div class="sim-screen-header">
+                <span class="sim-pill">INTERACTIVE DESIGN TOKEN ENGINE</span>
+                <span class="sim-speed">ENGINE: THREE.JS + CSS_NEON</span>
+              </div>
+              <div class="interactive-design-toy">
+                <p class="toy-hint">Adjust the live cyber glow aura in real time:</p>
+                <div class="toy-controls">
+                  <label>Aura Intensity:</label>
+                  <input type="range" id="glowIntensitySlider" min="0" max="100" value="70" class="cyber-slider" />
+                </div>
+                <div class="toy-preview-badge" id="toyBadge">
+                  <span class="toy-dot"></span>
+                  <span>SHIFIT CYBERNETIC TOKEN V4</span>
+                </div>
+              </div>
+              <div class="sim-metrics-grid">
+                <div class="sim-meter">
+                  <span class="meter-label">FRAME RATE</span>
+                  <span class="meter-val">120 FPS</span>
+                  <div class="meter-bar"><div class="meter-fill" style="width: 100%;"></div></div>
+                </div>
+                <div class="sim-meter">
+                  <span class="meter-label">BUNDLE FOOTPRINT</span>
+                  <span class="meter-val">12.4 KB GZIPPED</span>
+                  <div class="meter-bar"><div class="meter-fill cyan" style="width: 94%;"></div></div>
+                </div>
+                <div class="sim-meter">
+                  <span class="meter-label">WCAG AAA CONTRAST</span>
+                  <span class="meter-val">PASSED</span>
+                  <div class="meter-bar"><div class="meter-fill purple" style="width: 100%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Screen 4: ZeroTrust -->
+            <div class="sim-screen" id="sim-zerotrust">
+              <div class="sim-screen-header">
+                <span class="sim-pill">SECURITY KERNEL // CRYPTOGRAPHIC AUDIT</span>
+                <span class="sim-speed">ALGORITHM: AES-256-GCM + ED25519</span>
+              </div>
+              <div class="code-terminal-box">
+                <div class="code-line c-comment">// [SEC_MONITOR] Inspecting eBPF kernel network packets...</div>
+                <div class="code-line"><span class="c-keyword">const</span> cipher = crypto.createCipheriv(<span class="c-str">'aes-256-gcm'</span>, key, iv);</div>
+                <div class="code-line"><span class="c-fn">validateZeroTrustToken</span>(request.headers.jwtSignature);</div>
+                <div class="code-line c-success">&check; [INTEGRITY_CHECK] 0 vulnerabilities detected &bull; SOC-2 Type II Compliant</div>
+              </div>
+              <div class="sim-metrics-grid">
+                <div class="sim-meter">
+                  <span class="meter-label">PENETRATION SCORE</span>
+                  <span class="meter-val">A+ (PERFECT)</span>
+                  <div class="meter-bar"><div class="meter-fill" style="width: 100%;"></div></div>
+                </div>
+                <div class="sim-meter">
+                  <span class="meter-label">SIGNATURE LATENCY</span>
+                  <span class="meter-val">0.14 ms</span>
+                  <div class="meter-bar"><div class="meter-fill cyan" style="width: 98%;"></div></div>
+                </div>
+                <div class="sim-meter">
+                  <span class="meter-label">KEY ROTATION</span>
+                  <span class="meter-val">AUTOMATED / 1 HR</span>
+                  <div class="meter-bar"><div class="meter-fill purple" style="width: 95%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SECTION 3: CLASSIFIED PRODUCTION DEPLOYMENTS
+       (Aesthetic Terminal Showcase)
+       ======================================================== -->
+  <section id="deployments" class="content-section deployments-section">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="hud-section-badge">
+          <span class="badge-num">03</span>
+          <span>PRODUCTION SYSTEMS</span>
+        </div>
+        <h2 class="section-title">
+          Declassified <span class="gradient-text">Deployments</span>
+        </h2>
+        <p class="section-subtitle">
+          Real-world mission-critical platforms built, architected, and scaled by SHIFIT LABS.
+        </p>
+
+        <!-- Category Filters -->
+        <div class="deploy-filter-row">
+          <button class="d-filter-btn active" data-filter="all">ALL DEPLOYMENTS [4]</button>
+          <button class="d-filter-btn" data-filter="web">DISTRIBUTED SAAS [2]</button>
+          <button class="d-filter-btn" data-filter="ai">AUTONOMOUS AI [1]</button>
+          <button class="d-filter-btn" data-filter="fintech">FINTECH PROTOCOL [1]</button>
+        </div>
+      </div>
+
+      <div class="deployments-grid">
+        <!-- Card 1 -->
+        <div class="deploy-card glass-cyber-shell" data-category="web">
+          <div class="deploy-card-header">
+            <span class="deploy-id">// SYS_CODE: NOVA-01</span>
+            <span class="deploy-stat-tag">+400% QUERY BOOST</span>
+          </div>
+          <div class="deploy-visual-wrap banner-nova">
+            <div class="deploy-watermark">NOVA</div>
+            <div class="deploy-spec-chip">5B+ DAILY TELEMETRY EVENTS</div>
+          </div>
+          <div class="deploy-card-body">
+            <h3 class="deploy-title">Nova Distributed Telemetry Engine</h3>
+            <p class="deploy-desc">
+              Real-time petabyte-scale distributed data intelligence platform allowing DevOps engineers to diagnose microservice anomalies in under 200 milliseconds.
+            </p>
+            <div class="deploy-tags">
+              <span>Go</span>
+              <span>ClickHouse</span>
+              <span>Next.js</span>
+              <span>Kafka</span>
+              <span>WebGL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="deploy-card glass-cyber-shell" data-category="fintech">
+          <div class="deploy-card-header">
+            <span class="deploy-id">// SYS_CODE: LUMINA-02</span>
+            <span class="deploy-stat-tag">$2.4B+ TRANSACTION VOL</span>
+          </div>
+          <div class="deploy-visual-wrap banner-lumina">
+            <div class="deploy-watermark">LUMINA</div>
+            <div class="deploy-spec-chip">SUB-10MS TRANSACTION SETTLEMENT</div>
+          </div>
+          <div class="deploy-card-body">
+            <h3 class="deploy-title">Lumina Cyber Banking Experience</h3>
+            <p class="deploy-desc">
+              Ultra-secure digital wealth management platform featuring biometrics, real-time portfolio forecasting, and an award-winning dark cyber UI.
+            </p>
+            <div class="deploy-tags">
+              <span>React</span>
+              <span>PostgreSQL</span>
+              <span>Figma System</span>
+              <span>Tailwind</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="deploy-card glass-cyber-shell" data-category="ai">
+          <div class="deploy-card-header">
+            <span class="deploy-id">// SYS_CODE: ORBIT-03</span>
+            <span class="deploy-stat-tag">10X DEV VELOCITY</span>
+          </div>
+          <div class="deploy-visual-wrap banner-orbit">
+            <div class="deploy-watermark">ORBIT</div>
+            <div class="deploy-spec-chip">AUTONOMOUS PR CODE TESTER</div>
+          </div>
+          <div class="deploy-card-body">
+            <h3 class="deploy-title">Orbit AI Autonomous Agent Suite</h3>
+            <p class="deploy-desc">
+              Multi-agent generative development platform that autonomously tests pull requests, validates regression suites, and suggests performance refactors.
+            </p>
+            <div class="deploy-tags">
+              <span>Python</span>
+              <span>LangChain</span>
+              <span>FastAPI</span>
+              <span>OpenAI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="deploy-card glass-cyber-shell" data-category="web">
+          <div class="deploy-card-header">
+            <span class="deploy-id">// SYS_CODE: APEX-04</span>
+            <span class="deploy-stat-tag">0 INCIDENTS REPORTED</span>
+          </div>
+          <div class="deploy-visual-wrap banner-apex">
+            <div class="deploy-watermark">APEX</div>
+            <div class="deploy-spec-chip">REAL-TIME THREAT DEFENSE</div>
+          </div>
+          <div class="deploy-card-body">
+            <h3 class="deploy-title">Apex Threat Interceptor OS</h3>
+            <p class="deploy-desc">
+              3D spatial interface visualising global intrusion vectors in real-time, executing sandboxed counter-measures against DDoS and zero-day exploits.
+            </p>
+            <div class="deploy-tags">
+              <span>Rust</span>
+              <span>WebAssembly</span>
+              <span>Three.js</span>
+              <span>Prometheus</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SECTION 4: ARCHITECTURE PROTOCOLS & LIFECYCLE
+       ======================================================== -->
+  <section id="architecture" class="content-section arch-section">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="hud-section-badge">
+          <span class="badge-num">04</span>
+          <span>THE SHIFIT METHODOLOGY</span>
+        </div>
+        <h2 class="section-title">
+          How We Architect &amp; <span class="gradient-text">Ship Systems</span>
+        </h2>
+        <p class="section-subtitle">
+          Our engineering lifecycle operates with military discipline and relentless iteration to guarantee uncompromising speed, security, and scalability.
+        </p>
+      </div>
+
+      <div class="arch-lifecycle-grid">
+        <!-- Stage 1 -->
+        <div class="arch-stage-card glass-cyber-shell">
+          <div class="stage-tag">PHASE // 01</div>
+          <h3 class="stage-title">Discovery &amp; Threat Scoping</h3>
+          <p class="stage-desc">We deconstruct your domain requirements, audit data flow bottlenecks, and establish architectural schematics before writing a line of code.</p>
+          <ul class="stage-checkpoints">
+            <li>&bull; Architecture Blueprinting</li>
+            <li>&bull; Schema &amp; Topology Modeling</li>
+            <li>&bull; Security &amp; Compliance Audit</li>
+          </ul>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="arch-stage-card glass-cyber-shell">
+          <div class="stage-tag">PHASE // 02</div>
+          <h3 class="stage-title">UI/UX Token System</h3>
+          <p class="stage-desc">Crafting high-fidelity interactive prototypes in Figma with strict atomic tokens, gesture ergonomics, and micro-interaction animations.</p>
+          <ul class="stage-checkpoints">
+            <li>&bull; Figma Tokenized Systems</li>
+            <li>&bull; 120fps Gesture Design</li>
+            <li>&bull; Usability Validation</li>
+          </ul>
+        </div>
+
+        <!-- Stage 3 -->
+        <div class="arch-stage-card glass-cyber-shell">
+          <div class="stage-tag">PHASE // 03</div>
+          <h3 class="stage-title">Hardened Agile Sprints</h3>
+          <p class="stage-desc">Two-week continuous integration cycles with comprehensive test-driven development, automated PR sandboxes, and client staging previews.</p>
+          <ul class="stage-checkpoints">
+            <li>&bull; Bi-Weekly Working Demos</li>
+            <li>&bull; Automated Test Suites</li>
+            <li>&bull; Static Analysis &amp; CI/CD</li>
+          </ul>
+        </div>
+
+        <!-- Stage 4 -->
+        <div class="arch-stage-card glass-cyber-shell">
+          <div class="stage-tag">PHASE // 04</div>
+          <h3 class="stage-title">Telemetry &amp; Global Scale</h3>
+          <p class="stage-desc">Multi-region deployment with automated horizontal pod autoscaling, zero-downtime rollouts, and 24/7 telemetry health monitoring.</p>
+          <ul class="stage-checkpoints">
+            <li>&bull; Zero-Downtime Deployment</li>
+            <li>&bull; Distributed Multi-Cloud</li>
+            <li>&bull; 24/7 SRE Observability</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SECTION 5: INTERACTIVE PROJECT SPEC GENERATOR
+       (Unconventional Interactive Scope & Blueprint Estimator)
+       ======================================================== -->
+  <section id="spec-generator" class="content-section spec-section">
+    <div class="section-container">
+      <div class="spec-shell glass-cyber-shell">
+        <div class="spec-header">
+          <div class="hud-section-badge">
+            <span class="badge-num">05</span>
+            <span>INITIALIZE BLUEPRINT</span>
+          </div>
+          <h2 class="spec-title">
+            Interactive Project <span class="gradient-text">Spec Generator</span>
+          </h2>
+          <p class="spec-lead">
+            Customize your technical parameters below. The generator will compute an architectural recommendation and transmission brief in real time.
+          </p>
+        </div>
+
+        <div class="spec-split-grid">
+          <!-- Left Configuration Form -->
+          <form id="cyberSpecForm" class="spec-form">
+            <div class="spec-input-group">
+              <label class="spec-label">// SYSTEM_TIER</label>
+              <div class="tier-buttons-grid">
+                <button type="button" class="tier-btn active" data-tier="mvp">
+                  <span class="t-name">ALPHA // MVP</span>
+                  <span class="t-sub">2-4 Sprints &bull; Fast Validation</span>
+                </button>
+                <button type="button" class="tier-btn" data-tier="scale">
+                  <span class="t-name">SCALE // PRO</span>
+                  <span class="t-sub">4-8 Sprints &bull; Enterprise Ready</span>
+                </button>
+                <button type="button" class="tier-btn" data-tier="hyper">
+                  <span class="t-name">HYPER // MULTI-CLOUD</span>
+                  <span class="t-sub">Dedicated Pod &bull; Global Mesh</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Module Checklist -->
+            <div class="spec-input-group">
+              <label class="spec-label">// REQUIRED_MODULES</label>
+              <div class="cyber-check-grid">
+                <label class="cyber-check-box">
+                  <input type="checkbox" id="checkAi" checked />
+                  <span class="check-skin"></span>
+                  <span class="check-text">Autonomous AI / LLM Pipeline</span>
+                </label>
+                <label class="cyber-check-box">
+                  <input type="checkbox" id="checkUi" checked />
+                  <span class="check-skin"></span>
+                  <span class="check-text">Cybernetic UI/UX &amp; Design System</span>
+                </label>
+                <label class="cyber-check-box">
+                  <input type="checkbox" id="checkCloud" checked />
+                  <span class="check-skin"></span>
+                  <span class="check-text">Distributed Cloud Mesh &amp; CI/CD</span>
+                </label>
+                <label class="cyber-check-box">
+                  <input type="checkbox" id="checkMobile" />
+                  <span class="check-skin"></span>
+                  <span class="check-text">Native iOS &amp; Android Apps</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Contact Credentials -->
+            <div class="spec-input-group">
+              <label class="spec-label">// TRANSMISSION_CREDENTIALS</label>
+              <div class="spec-credentials-row">
+                <input type="text" id="specName" required placeholder="Full Name / Handle" class="spec-input" />
+                <input type="email" id="specEmail" required placeholder="Work Email (Encrypted)" class="spec-input" />
+              </div>
+              <textarea id="specNotes" rows="3" placeholder="Briefly describe your product vision, system bottleneck, or timeline..." class="spec-input textarea"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-cyber-primary btn-full" id="specSubmitBtn">
+              <span>Transmit Spec To Engineering Staff</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+            <div id="specSuccessMsg" class="spec-success-box hidden">
+              &check; SPEC_TRANSMITTED: Encrypted packet received. A lead architect will contact you in &lt; 24h.
+            </div>
+          </form>
+
+          <!-- Right Live Blueprint Display -->
+          <div class="spec-live-display">
+            <div class="spec-terminal-screen">
+              <div class="terminal-bar-mini">
+                <span class="t-pill">REALTIME_SPEC_COMPILER</span>
+                <span class="t-state">SYNC: OK</span>
+              </div>
+              <div class="spec-code-area">
+                <div class="s-row"><span class="s-k">PROJECT_SPEC</span> = {</div>
+                <div class="s-row">&nbsp;&nbsp;<span class="s-prop">tier</span>: <span class="s-val" id="specValTier">"ALPHA // MVP"</span>,</div>
+                <div class="s-row">&nbsp;&nbsp;<span class="s-prop">sprints_est</span>: <span class="s-val" id="specValSprints">"2 - 4 Sprints (30 Days)"</span>,</div>
+                <div class="s-row">&nbsp;&nbsp;<span class="s-prop">architecture</span>: [</div>
+                <div class="s-row" id="specValStack">&nbsp;&nbsp;&nbsp;&nbsp;"Next.js 15", "Go/Rust", "PyTorch", "Kubernetes"</div>
+                <div class="s-row">&nbsp;&nbsp;],</div>
+                <div class="s-row">&nbsp;&nbsp;<span class="s-prop">sla_guarantee</span>: <span class="s-val">"99.99% Uptime"</span>,</div>
+                <div class="s-row">&nbsp;&nbsp;<span class="s-prop">security</span>: <span class="s-val">"SOC-2 Type II Ready"</span></div>
+                <div class="s-row">}</div>
+              </div>
+
+              <div class="spec-telemetry-badge">
+                <div class="avail-dot"></div>
+                <span>STATUS: 2 DEVELOPMENT SPRINTS AVAILABLE FOR IMMEDIATE ALLOCATION</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SITE FOOTER
+       ======================================================== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top-grid">
+        <div class="footer-brand-col">
+          <a href="#home" class="brand-logo">
+            <img src="logo_icon.png" alt="Shifit Logo" class="brand-logo-img" />
+            <div class="brand-text">
+              <span class="brand-name">SHIFIT</span>
+              <span class="brand-sub">LABORATORIES</span>
+            </div>
+          </a>
+          <p class="footer-mission">
+            Autonomous software engineering, distributed cloud hyper-meshes, and cybernetic user experiences built for visionary global tech enterprises.
+          </p>
+          <div class="footer-social-row">
+            <a href="https://github.com" target="_blank" rel="noopener" class="social-circle" aria-label="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener" class="social-circle" aria-label="Twitter / X">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-circle" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="col-heading">// LAB_MODULES</h4>
+          <ul class="col-links">
+            <li><a href="#lab-modules">Neural Compute</a></li>
+            <li><a href="#lab-modules">Hyper-Mesh Cloud</a></li>
+            <li><a href="#lab-modules">Cybernetic UI/UX</a></li>
+            <li><a href="#lab-modules">Zero-Trust Telemetry</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="col-heading">// PROTOCOLS</h4>
+          <ul class="col-links">
+            <li><a href="#architecture">Architecture Blueprint</a></li>
+            <li><a href="#deployments">Declassified Systems</a></li>
+            <li><a href="#spec-generator">Project Spec Generator</a></li>
+            <li><a href="#home">Careers &bull; Kernels</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="col-heading">// DISPATCH_CHANNEL</h4>
+          <p class="newsletter-sub">Encrypted monthly dispatch on distributed systems, AI agents, and cybernetic interfaces.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('AUTHENTICATED: Subscribed to SHIFIT LABS Dispatch.');">
+            <input type="email" required placeholder="name@company.com" class="newsletter-input" />
+            <button type="submit" class="newsletter-btn" aria-label="Subscribe">&rarr;</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <p class="copyright">&copy; 2026 SHIFIT LABS INC. ALL RIGHTS RESERVED // VER_9.4.2</p>
+        <div class="legal-links">
+          <a href="#home">ENCRYPTION PROTOCOL</a>
+          <span class="sep">&bull;</span>
+          <a href="#home">TERMS OF COMPUTE</a>
+          <span class="sep">&bull;</span>
+          <a href="#home">SOC-2 VERIFIED</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Video Showreel Modal Popup -->
+  <div class="modal-backdrop" id="showreelModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
+      <div class="modal-video-box">
+        <video id="modalVideo" controls playsinline>
+          <source src="hero.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="modal-details">
+        <h3>SHIFIT LABS &bull; Reel 2026</h3>
+        <p>Crafting powerful digital software, stunning UI/UX design, and AI experiences.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
